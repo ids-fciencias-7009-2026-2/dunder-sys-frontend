@@ -61,27 +61,37 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { logout } from '../api/authApi.js'
 
 const nombre = ref('')
 const router = useRouter()
 
 onMounted(() => {
-  // Leemos el usuario del sessionStorage
-  const usuario = sessionStorage.getItem('usuario')
+  const data = sessionStorage.getItem('usuario')
 
-  if (!usuario) {
-    // Si no hay sesión, regresamos al login
+  if (!data) {
     router.push('/')
     return
   }
 
-  nombre.value = JSON.parse(usuario).nombre
+  nombre.value = JSON.parse(data).nombre
 })
 
-function handleLogout() {
-  // Limpiamos la sesión
-  sessionStorage.removeItem('usuario')
-  router.push('/')
+async function handleLogout() {
+  try {
+    // Paso 1 — avisamos al backend
+    await logout()
+  } catch (e) {
+    // Si falla el backend, igual limpiamos la sesión local
+    console.error('Logout error:', e)
+  } finally {
+    // Paso 2 — limpiamos sessionStorage
+    sessionStorage.removeItem('user_token')
+    sessionStorage.removeItem('usuario')
+
+    // Paso 3 — regresamos al login
+    router.push('/')
+  }
 }
 </script>
 
