@@ -1,13 +1,13 @@
 <template>
   <nav class="navbar px-4 py-3 shadow-sm" style="background-color: #1B3A6B;">
-    <span class="fw-bold fs-5 text-white">Dunder-sys</span>
-    <button class="btn fw-bold" style="background-color: #F5A623; color: white;">
+    <span class="fw-bold fs-5 text-white">Dunde-sys</span>
+    <button class="btn fw-bold" style="background-color: #F5A623; color: white;" @click="handleLogout">
       Sign Out
     </button>
   </nav>
 
   <div class="container mt-5">
-    <h3 class="fw-bold" style="color: #1B3A6B;">Welcome back, Michael Scott 👋</h3>
+    <h3 class="fw-bold" style="color: #1B3A6B;">Welcome back, {{ nombre }} 👋</h3>
     <p class="text-muted">What would you like to manage today?</p>
     <hr>
 
@@ -59,7 +59,30 @@
 </template>
 
 <script setup>
-// Por ahora estático, luego el nombre vendrá del API
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+
+const nombre = ref('')
+const router = useRouter()
+
+onMounted(() => {
+  // Leemos el usuario del sessionStorage
+  const usuario = sessionStorage.getItem('usuario')
+
+  if (!usuario) {
+    // Si no hay sesión, regresamos al login
+    router.push('/')
+    return
+  }
+
+  nombre.value = JSON.parse(usuario).nombre
+})
+
+function handleLogout() {
+  // Limpiamos la sesión
+  sessionStorage.removeItem('usuario')
+  router.push('/')
+}
 </script>
 
 <style>
