@@ -2,8 +2,8 @@ import apiClient from './axios.js'
 
 export function register(nombre, email, password, edad) {
   return apiClient.post('/usuarios/register', {
-    nombre,
-    email,
+    "nombre":nombre,
+    "email":email,
     password,
     edad
   })
