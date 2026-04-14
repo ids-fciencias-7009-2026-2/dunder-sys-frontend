@@ -1,3 +1,4 @@
+import BranchLocationsView from "@/views/BranchLocationsView.vue";
 import DashboardView from "@/views/DashboardView.vue";
 import HomeView from "@/views/HomeView.vue";
 import ProfileView from "@/views/ProfileView.vue";
@@ -26,6 +27,11 @@ const router = createRouter({
       path: "/dashboard",
       name: "dashboard",
       component: DashboardView,
+    },
+    {
+      path: "/branches",
+      name: "branches",
+      component: BranchLocationsView,
     },
   ],
 });

@@ -54,6 +54,15 @@
         </div>
       </div>
 
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center">
+          <div class="fs-1">📍</div>
+          <h5 class="fw-bold mt-2" style="color: #1B3A6B;">Branch Locations</h5>
+          <p class="text-muted small">View all Dunder Mifflin offices on the map</p>
+          <RouterLink to="/branches" style="color: #F5A623;" class="small fw-bold">View map →</RouterLink>
+        </div>
+      </div>
+
     </div>
   </div>
 </template>
